@@ -47,7 +47,6 @@ from actions.vectraxdr_update_assignment import UpdateAssignmentAction
 from actions.vectraxdr_update_note import UpdateNoteAction
 from vectraxdr_utils import VectraxdrUtils
 
-
 ACTION_HANDLERS = {
     "add_assignment": AddAssignmentAction,
     "add_note": AddNoteAction,
