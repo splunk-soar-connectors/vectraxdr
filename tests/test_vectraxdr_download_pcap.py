@@ -61,7 +61,9 @@ class DownloadPCAPAction(unittest.TestCase):
         """
         # Define the side_effect function
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json.update({"user_session_token": vectraxdr_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": vectraxdr_config.get_session_id(self.connector)}
+        )
         self.test_json.update({"container_id": vectraxdr_config.create_container(self.connector)})
         self.test_json["parameters"] = [{"detection_id": 10}]
         with open(self.file_to_zip, "wb") as f:

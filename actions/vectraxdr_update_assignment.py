@@ -32,20 +32,28 @@ class UpdateAssignmentAction(BaseAction):
 
     def execute(self):
         """Execute the update assignment action."""
-        ret_val, assignment_id = self._connector.util._validate_integer(self._action_result, self._param["assignment_id"], "assignment_id", True)
+        ret_val, assignment_id = self._connector.util._validate_integer(
+            self._action_result, self._param["assignment_id"], "assignment_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
-        ret_val, user_id = self._connector.util._validate_integer(self._action_result, self._param["user_id"], "user_id", True)
+        ret_val, user_id = self._connector.util._validate_integer(
+            self._action_result, self._param["user_id"], "user_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_UPDATE_ASSIGNMENT.format(assignment_id=assignment_id)}"
         payload = {"assign_to_user_id": str(user_id)}
 
-        ret_val, response = self._connector.util._make_rest_call_helper(url, self._action_result, "put", json=payload)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            url, self._action_result, "put", json=payload
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         self._action_result.add_data(response.get("assignment", {}))
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "Successfully updated assignment")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "Successfully updated assignment"
+        )

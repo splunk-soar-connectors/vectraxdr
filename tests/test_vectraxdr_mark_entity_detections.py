@@ -38,7 +38,9 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         self.connector = VectraxdrConnector()
         self.test_json = dict()
         self.test_json = dict(vectraxdr_config.TEST_JSON)
-        self.test_json.update({"action": "mark entity detections", "identifier": "mark_entity_detections"})
+        self.test_json.update(
+            {"action": "mark entity detections", "identifier": "mark_entity_detections"}
+        )
 
         return super().setUp()
 
@@ -115,7 +117,9 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         mock_patch.return_value.json.return_value = vectra_responses.MARK_INVALID_DETECTION
         mock_get.return_value.status_code = 200
         mock_get.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
-        mock_get.return_value.json.return_value = vectra_responses.GET_ENTITY_WITH_EMPTY_DETECTION_SET
+        mock_get.return_value.json.return_value = (
+            vectra_responses.GET_ENTITY_WITH_EMPTY_DETECTION_SET
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

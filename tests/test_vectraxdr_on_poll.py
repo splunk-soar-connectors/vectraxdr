@@ -66,7 +66,9 @@ class TestOnPollAction(unittest.TestCase):
                 "detection_type": "test2",
             }
         )
-        self.test_json.update({"user_session_token": vectraxdr_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": vectraxdr_config.get_session_id(self.connector)}
+        )
         mock_get.get(
             f"{vectraxdr_config.DUMMY_BASE_URL}{consts.VECTRA_API_VERSION}{consts.VECTRA_LIST_ENTITIES}",
             status_code=200,
@@ -92,7 +94,10 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = json.loads(ret_val)
 
         self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], ret_val["result_summary"]["total_objects"])
+        self.assertEqual(
+            ret_val["result_summary"]["total_objects_successful"],
+            ret_val["result_summary"]["total_objects"],
+        )
 
     def test_on_poll_invalid_entity_type(self):
         """Test the valid case for the on poll action.
@@ -114,7 +119,9 @@ class TestOnPollAction(unittest.TestCase):
                 "urgency_score_low_threshold": 30,
             }
         )
-        self.test_json.update({"user_session_token": vectraxdr_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": vectraxdr_config.get_session_id(self.connector)}
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -138,7 +145,9 @@ class TestOnPollAction(unittest.TestCase):
                 "detection_type": "test2",
             }
         )
-        self.test_json.update({"user_session_token": vectraxdr_config.get_session_id(self.connector)})
+        self.test_json.update(
+            {"user_session_token": vectraxdr_config.get_session_id(self.connector)}
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

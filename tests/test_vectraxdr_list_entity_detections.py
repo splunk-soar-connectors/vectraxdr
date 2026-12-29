@@ -38,7 +38,9 @@ class ListEntityDetectionsAction(unittest.TestCase):
         self.connector = VectraxdrConnector()
         self.test_json = dict()
         self.test_json = dict(vectraxdr_config.TEST_JSON)
-        self.test_json.update({"action": "list entity detections", "identifier": "list_entity_detections"})
+        self.test_json.update(
+            {"action": "list entity detections", "identifier": "list_entity_detections"}
+        )
 
         return super().setUp()
 
@@ -54,9 +56,17 @@ class ListEntityDetectionsAction(unittest.TestCase):
         def mock_get_response(*args, **kwargs):
             url = args[0] if args else kwargs.get("url", "")
             if "entities" in url:
-                return MockResponse(status_code=200, headers=vectraxdr_config.DEFAULT_HEADERS, text=vectra_responses.GET_ENTITY)
+                return MockResponse(
+                    status_code=200,
+                    headers=vectraxdr_config.DEFAULT_HEADERS,
+                    text=vectra_responses.GET_ENTITY,
+                )
             elif "detections" in url:
-                return MockResponse(status_code=200, headers=vectraxdr_config.DEFAULT_HEADERS, text=vectra_responses.GET_DETECTION)
+                return MockResponse(
+                    status_code=200,
+                    headers=vectraxdr_config.DEFAULT_HEADERS,
+                    text=vectra_responses.GET_DETECTION,
+                )
 
         vectraxdr_config.set_state_file(Token=True)
         self.test_json["parameters"] = [{"entity_id": 100, "entity_type": "host"}]
@@ -82,9 +92,17 @@ class ListEntityDetectionsAction(unittest.TestCase):
         def mock_get_response(*args, **kwargs):
             url = args[0] if args else kwargs.get("url", "")
             if "entities" in url:
-                return MockResponse(status_code=404, headers=vectraxdr_config.DEFAULT_HEADERS, text=vectra_responses.NOT_EXISTS_ENTITY)
+                return MockResponse(
+                    status_code=404,
+                    headers=vectraxdr_config.DEFAULT_HEADERS,
+                    text=vectra_responses.NOT_EXISTS_ENTITY,
+                )
             elif "detections" in url:
-                return MockResponse(status_code=200, headers=vectraxdr_config.DEFAULT_HEADERS, text=vectra_responses.GET_DETECTION)
+                return MockResponse(
+                    status_code=200,
+                    headers=vectraxdr_config.DEFAULT_HEADERS,
+                    text=vectra_responses.GET_DETECTION,
+                )
 
         vectraxdr_config.set_state_file(Token=True)
         self.test_json["parameters"] = [{"entity_id": 1000, "entity_type": "host"}]

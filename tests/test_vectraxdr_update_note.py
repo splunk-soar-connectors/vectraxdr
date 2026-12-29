@@ -50,7 +50,9 @@ class UpdateNoteAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_id": 212, "entity_type": "host", "note_id": 123, "note": "test note"}]
+        self.test_json["parameters"] = [
+            {"entity_id": 212, "entity_type": "host", "note_id": 123, "note": "test note"}
+        ]
 
         mock_patch.return_value.status_code = 200
         mock_patch.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
@@ -71,7 +73,9 @@ class UpdateNoteAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_id": 212, "entity_type": "host", "note_id": 123, "note": "test note"}]
+        self.test_json["parameters"] = [
+            {"entity_id": 212, "entity_type": "host", "note_id": 123, "note": "test note"}
+        ]
 
         mock_patch.return_value.status_code = 404
         mock_patch.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
@@ -91,7 +95,14 @@ class UpdateNoteAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_id": 212, "entity_type": "account_not_present", "note_id": 123, "note": "test note"}]
+        self.test_json["parameters"] = [
+            {
+                "entity_id": 212,
+                "entity_type": "account_not_present",
+                "note_id": 123,
+                "note": "test note",
+            }
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

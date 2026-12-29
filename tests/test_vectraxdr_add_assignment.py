@@ -75,7 +75,9 @@ class AddAssignmentAction(unittest.TestCase):
 
         mock_post.return_value.status_code = 400
         mock_post.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = vectra_responses.ADD_ASSIGNMENT_INVALID_ENTITY_ID_RESP
+        mock_post.return_value.json.return_value = (
+            vectra_responses.ADD_ASSIGNMENT_INVALID_ENTITY_ID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -92,11 +94,15 @@ class AddAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_id": 212, "entity_type": "host", "user_id": 55555559}]
+        self.test_json["parameters"] = [
+            {"entity_id": 212, "entity_type": "host", "user_id": 55555559}
+        ]
 
         mock_post.return_value.status_code = 400
         mock_post.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = vectra_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        mock_post.return_value.json.return_value = (
+            vectra_responses.ADD_ASSIGNMENT_INVALID_USER_ID_RESP
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
@@ -112,7 +118,9 @@ class AddAssignmentAction(unittest.TestCase):
         Patch the get() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_id": 212, "entity_type": "account_not_present", "user_id": 59}]
+        self.test_json["parameters"] = [
+            {"entity_id": 212, "entity_type": "account_not_present", "user_id": 59}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

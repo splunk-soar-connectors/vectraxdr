@@ -59,8 +59,12 @@ class VectraxdrUtils:
         if connector:
             # Decrypt the state file
             connector.state = self._decrypt_state(connector.state)
-            self._access_token = connector.state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_ACCESS_TOKEN, None)
-            self._refresh_token = connector.state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_REFRESH_TOKEN, None)
+            self._access_token = connector.state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+                consts.VECTRA_STATE_ACCESS_TOKEN, None
+            )
+            self._refresh_token = connector.state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+                consts.VECTRA_STATE_REFRESH_TOKEN, None
+            )
 
     def _get_error_message_from_exception(self, e):
         """Get an appropriate error message from the exception.
@@ -80,7 +84,9 @@ class VectraxdrUtils:
                 elif len(e.args) == 1:
                     error_message = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_message}"
@@ -101,16 +107,24 @@ class VectraxdrUtils:
         """
         try:
             if not float(parameter).is_integer():
-                return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_INT_PARAM.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_INT_PARAM.format(key=key)
+                ), None
 
             parameter = int(parameter)
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_INT_PARAM.format(key=key)
+            ), None
 
         if parameter < 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_NEGATIVE_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_NEGATIVE_INT_PARAM.format(key=key)
+            ), None
         if not allow_zero and parameter == 0:
-            return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_ZERO_INT_PARAM.format(key=key)), None
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_ZERO_INT_PARAM.format(key=key)
+            ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -125,7 +139,11 @@ class VectraxdrUtils:
         if response.status_code in consts.VECTRA_EMPTY_RESPONSE_STATUS_CODE:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_EMPTY_RESPONSE.format(response.status_code)))
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_EMPTY_RESPONSE.format(response.status_code)
+            )
+        )
 
     def _process_html_response(self, response, action_result):
         """Process the html response returned from the server.
@@ -150,7 +168,9 @@ class VectraxdrUtils:
         except Exception:
             error_text = "Cannot parse error details"
 
-        message = consts.VECTRA_ERROR_GENERAL_HTML_MESSAGE.format(status_code, response.reason, error_text)
+        message = consts.VECTRA_ERROR_GENERAL_HTML_MESSAGE.format(
+            status_code, response.reason, error_text
+        )
         message = message.replace("{", "{{").replace("}", "}}")
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
@@ -166,7 +186,11 @@ class VectraxdrUtils:
             resp_json = response.json()
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_JSON_RESPONSE.format(error_message)))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.VECTRA_ERROR_JSON_RESPONSE.format(error_message)
+                )
+            )
 
         if 200 <= response.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
@@ -189,7 +213,9 @@ class VectraxdrUtils:
             os.makedirs(local_dir)
         except Exception as e:
             return action_result.set_status(
-                phantom.APP_ERROR, "Unable to create temporary vault folder.", self._get_error_message_from_exception(e)
+                phantom.APP_ERROR,
+                "Unable to create temporary vault folder.",
+                self._get_error_message_from_exception(e),
             )
 
         response_headers = response.headers
@@ -197,7 +223,12 @@ class VectraxdrUtils:
         filename = filename.replace('"', "").strip()
         filename = filename.rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
         if filename in {"", ".", ".."}:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "Refusing unsafe filename in Content-Disposition header"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, "Refusing unsafe filename in Content-Disposition header"
+                ),
+                None,
+            )
 
         file_path = os.path.join(local_dir, filename)
         self.file_path = file_path
@@ -208,7 +239,10 @@ class VectraxdrUtils:
                     f.write(chunk)
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Unable to write file to disk. Error: {self._get_error_message_from_exception(e)}"),
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Unable to write file to disk. Error: {self._get_error_message_from_exception(e)}",
+                ),
                 None,
             )
 
@@ -257,17 +291,30 @@ class VectraxdrUtils:
 
         # everything else is actually an error at this point
         message = "Can't process response from server. {}".format(
-            consts.VECTRA_ERROR_GENERAL_MESSAGE.format(response.status_code, response.text.replace("{", "{{").replace("}", "}}"))
+            consts.VECTRA_ERROR_GENERAL_MESSAGE.format(
+                response.status_code, response.text.replace("{", "{{").replace("}", "}}")
+            )
         )
 
         # Large HTML pages may be returned incase of 500 error from server.
         # Use default error message in place of large HTML page.
         if len(message) > 500:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_HTML_RESPONSE))
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_HTML_RESPONSE)
+            )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message))
 
-    def _make_rest_call(self, endpoint, action_result, method="get", headers=None, params=None, is_stream_download=False, **kwargs):
+    def _make_rest_call(
+        self,
+        endpoint,
+        action_result,
+        method="get",
+        headers=None,
+        params=None,
+        is_stream_download=False,
+        **kwargs,
+    ):
         """Make an REST API call and passes the response to the process method.
 
         :param endpoint: The endpoint string to make the REST API request
@@ -290,10 +337,16 @@ class VectraxdrUtils:
             base_origin = urlsplit(base_url)
             next_origin = urlsplit(next_page_url)
             try:
-                base_port = base_origin.port or (443 if base_origin.scheme.lower() == "https" else 80)
-                next_port = next_origin.port or (443 if next_origin.scheme.lower() == "https" else 80)
+                base_port = base_origin.port or (
+                    443 if base_origin.scheme.lower() == "https" else 80
+                )
+                next_port = next_origin.port or (
+                    443 if next_origin.scheme.lower() == "https" else 80
+                )
             except ValueError as e:
-                return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid pagination URL: {e}"))
+                return RetVal(
+                    action_result.set_status(phantom.APP_ERROR, f"Invalid pagination URL: {e}")
+                )
 
             if (
                 next_origin.scheme.lower(),
@@ -304,13 +357,19 @@ class VectraxdrUtils:
                 base_origin.hostname,
                 base_port,
             ):
-                return RetVal(action_result.set_status(phantom.APP_ERROR, "Refusing pagination URL from a different origin"))
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, "Refusing pagination URL from a different origin"
+                    )
+                )
 
         url = next_page_url or f"{base_url}{endpoint}"
 
         no_of_retries = consts.VECTRA_NO_OF_RETRIES
 
-        user_agent = "VectraXDR-SplunkSOAR-{}".format(self._connector.get_app_json().get("app_version"))
+        user_agent = "VectraXDR-SplunkSOAR-{}".format(
+            self._connector.get_app_json().get("app_version")
+        )
         headers.update({"User-agent": user_agent})
 
         while no_of_retries:
@@ -326,17 +385,27 @@ class VectraxdrUtils:
                 )
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
-                return RetVal(action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_REST_CALL.format(error_message)))
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, consts.VECTRA_ERROR_REST_CALL.format(error_message)
+                    )
+                )
 
             if response.status_code not in [429, 500]:
                 break
 
-            self._connector.save_progress(f"Received {response.status_code} status code from the server")
-            self._connector.save_progress(f"Retrying after {consts.VECTRA_WAIT_TIME_FOR_RETRY} second(s)...")
+            self._connector.save_progress(
+                f"Received {response.status_code} status code from the server"
+            )
+            self._connector.save_progress(
+                f"Retrying after {consts.VECTRA_WAIT_TIME_FOR_RETRY} second(s)..."
+            )
             time.sleep(consts.VECTRA_WAIT_TIME_FOR_RETRY)
             no_of_retries -= 1
 
-        return self._process_response(response, action_result, is_stream_download=is_stream_download)
+        return self._process_response(
+            response, action_result, is_stream_download=is_stream_download
+        )
 
     def _generate_access_token(self, action_result):
         """Generate a new access token using the provided credentials and stores it to the state file.
@@ -344,25 +413,38 @@ class VectraxdrUtils:
         :param action_result: Action result or BaseConnector object
         :returns: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
-        headers = {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}
+        headers = {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+        }
 
         self._connector.debug_print("Generating access token")
         data = {"grant_type": "refresh_token", "refresh_token": self._refresh_token}
 
-        ret_val, resp_json = self._make_rest_call(consts.VECTRA_ENDPOINT_TOKEN, action_result, data=data, method="post", headers=headers)
+        ret_val, resp_json = self._make_rest_call(
+            consts.VECTRA_ENDPOINT_TOKEN, action_result, data=data, method="post", headers=headers
+        )
 
         if phantom.is_fail(ret_val):
-            self._connector.state.get(consts.VECTRA_STATE_TOKEN, {}).pop(consts.VECTRA_STATE_ACCESS_TOKEN, None)
+            self._connector.state.get(consts.VECTRA_STATE_TOKEN, {}).pop(
+                consts.VECTRA_STATE_ACCESS_TOKEN, None
+            )
             return action_result.get_status()
 
         try:
             self._access_token = resp_json[consts.VECTRA_STATE_ACCESS_TOKEN]
         except KeyError:
-            self._connector.debug_print("Unable to find the access token from the returned response")
-            self._connector.state.get(consts.VECTRA_STATE_TOKEN, {}).pop(consts.VECTRA_STATE_ACCESS_TOKEN, None)
+            self._connector.debug_print(
+                "Unable to find the access token from the returned response"
+            )
+            self._connector.state.get(consts.VECTRA_STATE_TOKEN, {}).pop(
+                consts.VECTRA_STATE_ACCESS_TOKEN, None
+            )
             return action_result.set_status(phantom.APP_ERROR, "Access token generation failed")
 
-        self._connector.state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = resp_json[consts.VECTRA_STATE_ACCESS_TOKEN]
+        self._connector.state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = (
+            resp_json[consts.VECTRA_STATE_ACCESS_TOKEN]
+        )
         self._connector.debug_print("Access token has been generated successfully")
 
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -373,13 +455,21 @@ class VectraxdrUtils:
         :param action_result: Action result or BaseConnector object
         :returns: phantom.APP_SUCCESS/phantom.APP_ERROR
         """
-        headers = {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}
+        headers = {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+        }
 
         self._connector.debug_print("Generating both tokens")
         data = {"grant_type": "client_credentials"}
         creds = (self._connector.config["client_id"], self._connector.config["client_secret"])
         ret_val, resp_json = self._make_rest_call(
-            consts.VECTRA_ENDPOINT_TOKEN, action_result, data=data, method="post", headers=headers, auth=creds
+            consts.VECTRA_ENDPOINT_TOKEN,
+            action_result,
+            data=data,
+            method="post",
+            headers=headers,
+            auth=creds,
         )
 
         if phantom.is_fail(ret_val):
@@ -391,7 +481,9 @@ class VectraxdrUtils:
             self._refresh_token = resp_json[consts.VECTRA_STATE_REFRESH_TOKEN]
 
         except KeyError:
-            self._connector.debug_print("Unable to find the Authentication Tokens from the returned response")
+            self._connector.debug_print(
+                "Unable to find the Authentication Tokens from the returned response"
+            )
             self._connector.state.pop(consts.VECTRA_STATE_TOKEN, None)
             return action_result.set_status(phantom.APP_ERROR, "Tokens generation failed")
 
@@ -403,7 +495,9 @@ class VectraxdrUtils:
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
-    def _make_rest_call_helper(self, endpoint, action_result, method="get", headers=None, params=None, **kwargs):
+    def _make_rest_call_helper(
+        self, endpoint, action_result, method="get", headers=None, params=None, **kwargs
+    ):
         """Make the REST API call and generates new token if required.
 
         :param endpoint: The endpoint string to make the REST API request
@@ -419,14 +513,22 @@ class VectraxdrUtils:
         if self._access_token:
             headers.update({"Authorization": f"Bearer {self._access_token}"})
 
-        ret_val, resp_json = self._make_rest_call(endpoint, action_result, method, headers=headers, params=params, **kwargs)
+        ret_val, resp_json = self._make_rest_call(
+            endpoint, action_result, method, headers=headers, params=params, **kwargs
+        )
 
         if phantom.is_fail(ret_val):
             # If token is expired, generate a new token
             message = action_result.get_message()
-            is_access_token_expired = message and consts.VECTRA_ACCESS_TOKEN_EXPIRE_MESSAGE in message
-            is_refresh_token_expired = message and consts.VECTRA_REFRESH_TOKEN_EXPIRE_MESSAGE in message
-            is_refresh_token_invalid = message and consts.VECTRA_REFRESH_TOKEN_INVALID_MESSAGE in message
+            is_access_token_expired = (
+                message and consts.VECTRA_ACCESS_TOKEN_EXPIRE_MESSAGE in message
+            )
+            is_refresh_token_expired = (
+                message and consts.VECTRA_REFRESH_TOKEN_EXPIRE_MESSAGE in message
+            )
+            is_refresh_token_invalid = (
+                message and consts.VECTRA_REFRESH_TOKEN_INVALID_MESSAGE in message
+            )
             is_refresh_token_present = self._refresh_token is not None and self._refresh_token != ""
             is_access_token_present = self._access_token is not None and self._access_token != ""
 
@@ -443,14 +545,18 @@ class VectraxdrUtils:
                         return RetVal(action_result.get_status())
 
             # Generate only if refresh token is not present and access token is expired or not present
-            should_generate_refresh = not is_refresh_token_present and (is_access_token_expired or not is_access_token_present)
+            should_generate_refresh = not is_refresh_token_present and (
+                is_access_token_expired or not is_access_token_present
+            )
             if is_refresh_token_expired or is_refresh_token_invalid or should_generate_refresh:
                 ret_val = self._generate_refresh_token(action_result)
                 if phantom.is_fail(ret_val):
                     return RetVal(action_result.get_status())
 
             headers.update({"Authorization": f"Bearer {self._access_token}"})
-            ret_val, resp_json = self._make_rest_call(endpoint, action_result, method, headers=headers, params=params, **kwargs)
+            ret_val, resp_json = self._make_rest_call(
+                endpoint, action_result, method, headers=headers, params=params, **kwargs
+            )
         if phantom.is_fail(ret_val):
             return RetVal(action_result.get_status())
 
@@ -462,17 +568,31 @@ class VectraxdrUtils:
         :param state: state dictionary to be encrypted
         :return: state dictionary with encrypted token
         """
-        access_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_ACCESS_TOKEN)
-        refresh_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_REFRESH_TOKEN)
+        access_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+            consts.VECTRA_STATE_ACCESS_TOKEN
+        )
+        refresh_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+            consts.VECTRA_STATE_REFRESH_TOKEN
+        )
         try:
             if access_token:
-                encrypted_access_token = encryption_helper.encrypt(access_token, self._connector.get_asset_id())
-                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = encrypted_access_token
+                encrypted_access_token = encryption_helper.encrypt(
+                    access_token, self._connector.get_asset_id()
+                )
+                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = (
+                    encrypted_access_token
+                )
             if refresh_token:
-                encrypted_refresh_token = encryption_helper.encrypt(refresh_token, self._connector.get_asset_id())
-                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_REFRESH_TOKEN] = encrypted_refresh_token
+                encrypted_refresh_token = encryption_helper.encrypt(
+                    refresh_token, self._connector.get_asset_id()
+                )
+                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_REFRESH_TOKEN] = (
+                    encrypted_refresh_token
+                )
             else:
-                state.get(consts.VECTRA_STATE_TOKEN, {}).pop(consts.VECTRA_STATE_REFRESH_TOKEN, None)
+                state.get(consts.VECTRA_STATE_TOKEN, {}).pop(
+                    consts.VECTRA_STATE_REFRESH_TOKEN, None
+                )
 
         except Exception as e:
             self._connector.debug_print("Error occurred while encrypting the state file.", e)
@@ -485,16 +605,20 @@ class VectraxdrUtils:
         :param state: state dictionary to be decrypted
         :return: state dictionary with decrypted token
         """
-        access_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_ACCESS_TOKEN)
-        refresh_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(consts.VECTRA_STATE_REFRESH_TOKEN)
+        access_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+            consts.VECTRA_STATE_ACCESS_TOKEN
+        )
+        refresh_token = state.get(consts.VECTRA_STATE_TOKEN, {}).get(
+            consts.VECTRA_STATE_REFRESH_TOKEN
+        )
         try:
             if access_token:
-                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = encryption_helper.decrypt(
-                    access_token, self._connector.get_asset_id()
+                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_ACCESS_TOKEN] = (
+                    encryption_helper.decrypt(access_token, self._connector.get_asset_id())
                 )
             if refresh_token:
-                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_REFRESH_TOKEN] = encryption_helper.decrypt(
-                    refresh_token, self._connector.get_asset_id()
+                state[consts.VECTRA_STATE_TOKEN][consts.VECTRA_STATE_REFRESH_TOKEN] = (
+                    encryption_helper.decrypt(refresh_token, self._connector.get_asset_id())
                 )
         except Exception as e:
             self._connector.debug_print("Error occurred while decrypting the state file.", e)
@@ -549,11 +673,15 @@ class VectraxdrUtils:
             # Check for given time is not before 1970-01-01T00:00:00Z
             ret_val = self._check_invalid_since_utc_time(time)
             if phantom.is_fail(ret_val):
-                return action_result.set_status(phantom.APP_ERROR, consts.VECTRA_UTC_SINCE_TIME_ERROR)
+                return action_result.set_status(
+                    phantom.APP_ERROR, consts.VECTRA_UTC_SINCE_TIME_ERROR
+                )
 
             # Checking future date
             if time >= end_time:
-                msg = consts.VECTRA_GREATER_EQUAL_TIME_ERROR.format(consts.VECTRA_CONFIG_TIME_POLL_NOW)
+                msg = consts.VECTRA_GREATER_EQUAL_TIME_ERROR.format(
+                    consts.VECTRA_CONFIG_TIME_POLL_NOW
+                )
                 return action_result.set_status(phantom.APP_ERROR, msg)
         except Exception as e:
             err_txt = self._get_error_message_from_exception(e)
@@ -568,7 +696,9 @@ class VectraxdrUtils:
         else:
             ids_list = [id.strip() for id in ids.split(",") if id.strip()]
         if not ids_list and required:  # If required param
-            return action_result.set_status(phantom.APP_ERROR, f"Please provide a valid value in the '{param}' action parameter"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Please provide a valid value in the '{param}' action parameter"
+            ), None
         return phantom.APP_SUCCESS, ids_list
 
     def _mark_detection(self, action_result, detection_ids, mark="True"):
@@ -597,7 +727,9 @@ class VectraxdrUtils:
             for detection in detection_set:
                 detection_ids.append(data_type(detection.rsplit("/", 1)[1]))
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while extracting detection ids"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error occurred while extracting detection ids"
+            ), None
         return phantom.APP_SUCCESS, detection_ids
 
     def _get_entity_related_detection_ids(self, action_result, entity_id, entity_type):
@@ -614,12 +746,15 @@ class VectraxdrUtils:
         ret_val, response = self._make_rest_call_helper(outcomes_url, action_result)
         if phantom.is_fail(ret_val):
             return action_result.get_status(), None
-        outcomes_map = {result.get("title"): result.get("id") for result in response.get("results", [])}
+        outcomes_map = {
+            result.get("title"): result.get("id") for result in response.get("results", [])
+        }
         if outcomes_map.get(outcome):
             return action_result.set_status(phantom.APP_SUCCESS), str(outcomes_map[outcome])
 
         return action_result.set_status(
-            phantom.APP_ERROR, f"Invalid outcome has been provided. Please provide valid outcome value from {list(outcomes_map.keys())}"
+            phantom.APP_ERROR,
+            f"Invalid outcome has been provided. Please provide valid outcome value from {list(outcomes_map.keys())}",
         ), None
 
     def _get_entity_related_tags(self, action_result, entity_id, entity_type):
@@ -636,7 +771,9 @@ class VectraxdrUtils:
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_TAG_ENDPOINT.format(entity_id=entity_id)}"
         params = {"type": entity_type}
         payload = {"tags": tags}
-        ret_val, response = self._make_rest_call_helper(url, action_result, method="patch", params=params, json=payload)
+        ret_val, response = self._make_rest_call_helper(
+            url, action_result, method="patch", params=params, json=payload
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status(), None
 
@@ -657,7 +794,9 @@ class VectraxdrUtils:
         while True:
             self._connector.debug_print(f"hitting url {endpoint}")
 
-            ret_val, response = self._make_rest_call_helper(endpoint, action_result, method="get", params=params, next_page_url=next_page_url)
+            ret_val, response = self._make_rest_call_helper(
+                endpoint, action_result, method="get", params=params, next_page_url=next_page_url
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status(), None
 

@@ -43,8 +43,16 @@ MAIN_MODULE = "vectraxdr_connector.py"
 session_id = None
 
 ACTION_HEADER = {"Authorization": "Bearer <dummy_access_token>", "User-agent": USER_AGENT}
-TOKEN_HEADER = {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json", "User-agent": USER_AGENT}
-TOKEN_DATA = {"client_id": "<client_id>", "client_secret": "<dummy_client_secret>", "grant_type": "api_key"}
+TOKEN_HEADER = {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Accept": "application/json",
+    "User-agent": USER_AGENT,
+}
+TOKEN_DATA = {
+    "client_id": "<client_id>",
+    "client_secret": "<dummy_client_secret>",
+    "grant_type": "api_key",
+}
 
 cipher_text = encryption_helper.encrypt("<dummy_client_secret>", DEFAULT_ASSET_ID)
 
@@ -72,11 +80,19 @@ TOKEN_DUMMY_REFRESH_TOKEN_1 = "dummy value 1"
 TOKEN_DUMMY_ACCESS_TOKEN_2 = "dummy value 2"
 TOKEN_DUMMY_REFRESH_TOKEN_2 = "dummy value 2"
 
-TOKEN_DUMMY_ACCESS_CIPHER_1 = encryption_helper.encrypt(TOKEN_DUMMY_ACCESS_TOKEN_1, DEFAULT_ASSET_ID)
-TOKEN_DUMMY_REFRESH_CIPHER_1 = encryption_helper.encrypt(TOKEN_DUMMY_REFRESH_TOKEN_1, DEFAULT_ASSET_ID)
+TOKEN_DUMMY_ACCESS_CIPHER_1 = encryption_helper.encrypt(
+    TOKEN_DUMMY_ACCESS_TOKEN_1, DEFAULT_ASSET_ID
+)
+TOKEN_DUMMY_REFRESH_CIPHER_1 = encryption_helper.encrypt(
+    TOKEN_DUMMY_REFRESH_TOKEN_1, DEFAULT_ASSET_ID
+)
 
-TOKEN_DUMMY_ACCESS_CIPHER_2 = encryption_helper.encrypt(TOKEN_DUMMY_ACCESS_TOKEN_2, DEFAULT_ASSET_ID)
-TOKEN_DUMMY_REFRESH_CIPHER_2 = encryption_helper.encrypt(TOKEN_DUMMY_REFRESH_TOKEN_2, DEFAULT_ASSET_ID)
+TOKEN_DUMMY_ACCESS_CIPHER_2 = encryption_helper.encrypt(
+    TOKEN_DUMMY_ACCESS_TOKEN_2, DEFAULT_ASSET_ID
+)
+TOKEN_DUMMY_REFRESH_CIPHER_2 = encryption_helper.encrypt(
+    TOKEN_DUMMY_REFRESH_TOKEN_2, DEFAULT_ASSET_ID
+)
 
 
 def set_state_file(Token=False):

@@ -36,7 +36,9 @@ class ResolveAssignmentAction(BaseAction):
         outcome = self._param["outcome"]
         detection_ids = self._param.get("detection_ids")
 
-        ret_val, assignment_id = self._connector.util._validate_integer(self._action_result, self._param["assignment_id"], "assignment_id", True)
+        ret_val, assignment_id = self._connector.util._validate_integer(
+            self._action_result, self._param["assignment_id"], "assignment_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
@@ -57,16 +59,22 @@ class ResolveAssignmentAction(BaseAction):
                 payload["detection_ids"] = detection_ids_list
 
         # Process to get outcome id
-        ret_val, payload["outcome"] = self._connector.util._get_outcome_map(self._action_result, outcome)
+        ret_val, payload["outcome"] = self._connector.util._get_outcome_map(
+            self._action_result, outcome
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         # Vectra resolve assignment API call
         url = f"{consts.VECTRA_API_VERSION}{consts.VECTRA_RESOLVE_ASSIGNMENT.format(assignment_id=assignment_id)}"
-        ret_val, response = self._connector.util._make_rest_call_helper(url, self._action_result, "put", json=payload)
+        ret_val, response = self._connector.util._make_rest_call_helper(
+            url, self._action_result, "put", json=payload
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         self._action_result.add_data(response.get("assignment", {}))
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, "Successfully resolved assignment")
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, "Successfully resolved assignment"
+        )

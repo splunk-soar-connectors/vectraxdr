@@ -42,7 +42,9 @@ VECTRA_CONTAINER_ENDPOINT = "/rest/container"
 VECTRA_ARTIFACT_ENDPOINT = "rest/artifact"
 
 VECTRA_REQUEST_TIMEOUT = 240
-VECTRA_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+VECTRA_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 VECTRA_ERROR_JSON_RESPONSE = "Unable to parse JSON response. Error: {}"
 VECTRA_ERROR_REST_CALL = "Error connecting to server. Details: {}"
 VECTRA_ERROR_EMPTY_RESPONSE = "Status code: {}. Empty response and no information available"
@@ -59,15 +61,21 @@ VECTRA_EMPTY_RESPONSE_STATUS_CODE = [200, 201, 204]
 VECTRA_VALID_ENTITIES = ["account", "host"]
 
 VECTRA_ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
-VECTRA_ERROR_NEGATIVE_INT_PARAM = "Please provide a valid non-negative integer value in the '{key}' parameter"
-VECTRA_ERROR_ZERO_INT_PARAM = "Please provide a non-zero positive integer value in the '{key}' parameter"
+VECTRA_ERROR_NEGATIVE_INT_PARAM = (
+    "Please provide a valid non-negative integer value in the '{key}' parameter"
+)
+VECTRA_ERROR_ZERO_INT_PARAM = (
+    "Please provide a non-zero positive integer value in the '{key}' parameter"
+)
 VECTRA_ERROR_INVALID_ENTITY = f"Invalid entity type has been provided. Please provide valid entity type value from {VECTRA_VALID_ENTITIES}"
 
 VECTRA_WAIT_TIME_FOR_RETRY = 30
 VECTRA_NO_OF_RETRIES = 3
 
 VECTRA_REFRESH_TOKEN_EXPIRE_MESSAGE = "Please try reauthenticating using API client credentials"
-VECTRA_REFRESH_TOKEN_INVALID_MESSAGE = "Invalid refresh token. Please reauthenticate using client credentials and try again."
+VECTRA_REFRESH_TOKEN_INVALID_MESSAGE = (
+    "Invalid refresh token. Please reauthenticate using client credentials and try again."
+)
 VECTRA_ACCESS_TOKEN_EXPIRE_MESSAGE = "Unauthorized"
 
 ON_POLL_ENTITY_TYPE_MAPPING = {"host": "hosts", "account": "accounts"}
@@ -76,8 +84,12 @@ VECTRA_LAST_MODIFIED_TIMESTAMP_IN_STATE = "last_modified_timestamp"
 VECTRA_LAST_MODIFIED_TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
-VECTRA_UTC_SINCE_TIME_ERROR = "Please provide time in the span of UTC time since Unix epoch 1970-01-01T00:00:00Z."
-VECTRA_GREATER_EQUAL_TIME_ERROR = "Invalid {0}, can not be greater than or equal to current UTC time"
+VECTRA_UTC_SINCE_TIME_ERROR = (
+    "Please provide time in the span of UTC time since Unix epoch 1970-01-01T00:00:00Z."
+)
+VECTRA_GREATER_EQUAL_TIME_ERROR = (
+    "Invalid {0}, can not be greater than or equal to current UTC time"
+)
 VECTRA_CONFIG_TIME_POLL_NOW = "'Time range for POLL NOW' or 'Start Time for Schedule/Manual POLL' asset configuration parameter"
 
 
@@ -96,7 +108,11 @@ VECTRA_DETECTION_CATEGORIES_MAPPING = {
 
 VECTRA_CEF_TYPES = {
     "entity": {"id": ["entity id"], "type": ["entity type"]},
-    "detection": {"id": ["detection id"], "type": ["detection type"], "category": ["detection category"]},
+    "detection": {
+        "id": ["detection id"],
+        "type": ["detection type"],
+        "category": ["detection category"],
+    },
     "assignment": {"id": ["assignment id"]},
 }
 VECTRA_INVALID_SEVERITY = "Please check severity values"

@@ -88,7 +88,9 @@ class TestConnectivityAction(unittest.TestCase):
         """
         mock_post.return_value.status_code = 401
         mock_post.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
-        mock_post.return_value.json.return_value = {"error": "Authentication Error. Please try reauthenticating using API client credentials."}
+        mock_post.return_value.json.return_value = {
+            "error": "Authentication Error. Please try reauthenticating using API client credentials."
+        }
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
         self.assertEqual(ret_val["status"], "failed")

@@ -74,8 +74,16 @@ class TestValidateIntegerMethod(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["negative", -10, "Please provide a valid non-negative integer value in the 'id' parameter"],
-            ["zero_not_allowed", 0, "Please provide a non-zero positive integer value in the 'id' parameter"],
+            [
+                "negative",
+                -10,
+                "Please provide a valid non-negative integer value in the 'id' parameter",
+            ],
+            [
+                "zero_not_allowed",
+                0,
+                "Please provide a non-zero positive integer value in the 'id' parameter",
+            ],
         ]
     )
     def test_validate_integer_fail(self, _, input_value, expected_message):
@@ -224,7 +232,11 @@ class TestGetErrorMessageFromException(unittest.TestCase):
                 "Error message: Error message unavailable. Please check the asset configuration and|or action parameters",
             ],
             ["exception_with_single_arg", Exception("test message"), "Error message: test message"],
-            ["exception_with_multiple_args", Exception("test code", "test message"), "Error code: test code. Error message: test message"],
+            [
+                "exception_with_multiple_args",
+                Exception("test code", "test message"),
+                "Error code: test code. Error message: test message",
+            ],
         ]
     )
     def test_get_error_message_from_exception(self, _, input_value, expected_message):
@@ -244,7 +256,12 @@ class TestProcessEmptyResponse(unittest.TestCase):
         return super().setUp()
 
     @parameterized.expand(
-        [["success_code", 200, True, {}], ["success_code", 201, True, {}], ["success_code", 204, True, {}], ["error_code", 401, False, None]]
+        [
+            ["success_code", 200, True, {}],
+            ["success_code", 201, True, {}],
+            ["success_code", 204, True, {}],
+            ["error_code", 401, False, None],
+        ]
     )
     def test_process_empty_response(self, _, mock_code, expected_status, expected_value):
         """Test the pass and fail cases of process empty response method."""
@@ -266,7 +283,12 @@ class TestProcessHtmlResponse(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["normal_response", "Oops!<script>document.getElementById('demo')</script>", False, "Status code: 500, Data from server: Oops!"],
+            [
+                "normal_response",
+                "Oops!<script>document.getElementById('demo')</script>",
+                False,
+                "Status code: 500, Data from server: Oops!",
+            ],
         ]
     )
     def test_process_html_response(self, _, response_value, expected_value, expected_message):
@@ -282,7 +304,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
         response_obj = requests.Response()
-        response_obj._content = b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        response_obj._content = (
+            b"<html><title>Login Page</title><body>Please login to the system.</body></html>"
+        )
         response_obj.status_code = 500
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
@@ -328,13 +352,17 @@ class TestProcessJsonResponse(unittest.TestCase):
                 "valid_failure_json_response",
                 401,
                 False,
-                {"error": "Authentication Error. Please try reauthenticating using API client credentials."},
+                {
+                    "error": "Authentication Error. Please try reauthenticating using API client credentials."
+                },
                 None,
             ],
             ["invalid_json_response", 404, False, KeyError("Invalid Json"), None],
         ]
     )
-    def test_process_json_response(self, name, mock_code, expected_status, mock_response, expected_value):
+    def test_process_json_response(
+        self, name, mock_code, expected_status, mock_response, expected_value
+    ):
         """Test the pass and fail cases of process json response method."""
         self.response.status_code = mock_code
         if "token_response" in name:
@@ -363,7 +391,9 @@ class TestGeneralCases(unittest.TestCase):
 
     def test_make_rest_call_invalid_method(self):
         """Test the _make_rest_call with invalid method."""
-        ret_val, response = self.util._make_rest_call("/endpoint", self.action_result, method="invalid_method")
+        ret_val, response = self.util._make_rest_call(
+            "/endpoint", self.action_result, method="invalid_method"
+        )
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
@@ -377,7 +407,8 @@ class TestGeneralCases(unittest.TestCase):
         self.assertFalse(ret_val)
         self.assertIsNone(response)
         self.assertEqual(
-            self.action_result.get_message(), "Error connecting to server. Details: Error code: error code. Error message: error message"
+            self.action_result.get_message(),
+            "Error connecting to server. Details: Error code: error code. Error message: error message",
         )
 
     @patch("vectraxdr_utils.requests.get")
@@ -386,12 +417,17 @@ class TestGeneralCases(unittest.TestCase):
         self.util._connector.config = {"base_url": "https://vectra.example"}
 
         ret_val, response = self.util._make_rest_call(
-            "/endpoint", self.action_result, headers={}, next_page_url="https://attacker.example/page/2"
+            "/endpoint",
+            self.action_result,
+            headers={},
+            next_page_url="https://attacker.example/page/2",
         )
 
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Refusing pagination URL from a different origin")
+        self.assertEqual(
+            self.action_result.get_message(), "Refusing pagination URL from a different origin"
+        )
         mock_get.assert_not_called()
 
     @patch("vectraxdr_utils.requests.get")
@@ -401,7 +437,9 @@ class TestGeneralCases(unittest.TestCase):
         self.util._connector.get_app_json.return_value = {"app_version": "1.0.0"}
         mock_get.return_value.status_code = 200
         with patch.object(self.util, "_process_response", return_value=RetVal(True, {})):
-            ret_val, _response = self.util._make_rest_call("/endpoint", self.action_result, headers={})
+            ret_val, _response = self.util._make_rest_call(
+                "/endpoint", self.action_result, headers={}
+            )
 
         self.assertTrue(ret_val)
         self.assertTrue(mock_get.call_args.kwargs["verify"])
@@ -409,7 +447,9 @@ class TestGeneralCases(unittest.TestCase):
     @patch("vectraxdr_utils.open", new_callable=mock_open)
     @patch("vectraxdr_utils.os.makedirs")
     @patch("vectraxdr_utils.Vault.get_vault_tmp_dir", return_value="/tmp/vault")
-    def test_process_pcap_response_strips_path_components(self, _mock_vault_dir, _mock_makedirs, mocked_open):
+    def test_process_pcap_response_strips_path_components(
+        self, _mock_vault_dir, _mock_makedirs, mocked_open
+    ):
         """Test that both POSIX and Windows path components are removed."""
         response = Mock()
         response.headers = {"Content-Disposition": 'attachment; filename="../..\\payload.pcap"'}
@@ -432,7 +472,9 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._process_response(response_obj, self.action_result)
         self.assertFalse(ret_val)
         self.assertIsNone(response)
-        self.assertIn("Can't process response from server. Status code: 500", self.action_result.get_message())
+        self.assertIn(
+            "Can't process response from server. Status code: 500", self.action_result.get_message()
+        )
 
     def test_process_response_long_message_fail(self):
         """Test the _process_response for long response."""
@@ -463,20 +505,36 @@ class TestGenerateAccessToken(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["token_response", 200, True, "", {"access_token": "dummy_access_token", "expires_in": 21600, "token_type": "Bearer"}],
+            [
+                "token_response",
+                200,
+                True,
+                "",
+                {"access_token": "dummy_access_token", "expires_in": 21600, "token_type": "Bearer"},
+            ],
             [
                 "valid_failure",
                 401,
                 False,
                 "Error from server. Status code: 401,\
                   Error message: Authentication Error. Please try reauthenticating using API client credentials.",
-                {"error": "Authentication Error. Please try reauthenticating using API client credentials."},
+                {
+                    "error": "Authentication Error. Please try reauthenticating using API client credentials."
+                },
             ],
-            ["invalid_json_response", 200, False, "Access token generation failed", {"not_avaliable": "access token"}],
+            [
+                "invalid_json_response",
+                200,
+                False,
+                "Access token generation failed",
+                {"not_avaliable": "access token"},
+            ],
         ]
     )
     @patch("vectraxdr_utils.requests.post")
-    def test_generate_access_token(self, name, mock_code, expected_status, expected_message, mock_response, mock_post):
+    def test_generate_access_token(
+        self, name, mock_code, expected_status, expected_message, mock_response, mock_post
+    ):
         """Test the pass and fail cases of generate token method."""
         mock_post.return_value.status_code = mock_code
         mock_post.return_value.json.return_value = mock_response
@@ -524,13 +582,23 @@ class TestGenerateRefreshToken(unittest.TestCase):
                 False,
                 "Error from server. Status code: 401,\
                   Error message: Authentication Error. Please try reauthenticating using API client credentials.",
-                {"error": "Authentication Error. Please try reauthenticating using API client credentials."},
+                {
+                    "error": "Authentication Error. Please try reauthenticating using API client credentials."
+                },
             ],
-            ["invalid_json_response", 200, False, "Tokens generation failed", {"not_avaliable": "access token"}],
+            [
+                "invalid_json_response",
+                200,
+                False,
+                "Tokens generation failed",
+                {"not_avaliable": "access token"},
+            ],
         ]
     )
     @patch("vectraxdr_utils.requests.post")
-    def test_generate_access_token(self, name, mock_code, expected_status, expected_message, mock_response, mock_post):
+    def test_generate_access_token(
+        self, name, mock_code, expected_status, expected_message, mock_response, mock_post
+    ):
         """Test the pass and fail cases of generate token method."""
         mock_post.return_value.status_code = mock_code
         mock_post.return_value.json.return_value = mock_response

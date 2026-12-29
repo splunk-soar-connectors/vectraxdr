@@ -34,23 +34,33 @@ class ListEntityDetectionsAction(BaseAction):
         """Execute the list entity detection action."""
         entity_type = self._param["entity_type"].lower()
 
-        ret_val, entity_id = self._connector.util._validate_integer(self._action_result, self._param["entity_id"], "entity_id", True)
+        ret_val, entity_id = self._connector.util._validate_integer(
+            self._action_result, self._param["entity_id"], "entity_id", True
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
         if entity_type not in consts.VECTRA_VALID_ENTITIES:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY)
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.VECTRA_ERROR_INVALID_ENTITY
+            )
 
-        ret_val, response = self._connector.util._get_entity(self._action_result, entity_id, entity_type)
+        ret_val, response = self._connector.util._get_entity(
+            self._action_result, entity_id, entity_type
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
 
-        ret_val, detection_ids = self._connector.util._get_detection_ids_from_entity(self._action_result, response, str)
+        ret_val, detection_ids = self._connector.util._get_detection_ids_from_entity(
+            self._action_result, response, str
+        )
         resp_detections = []
         if detection_ids:
             detection_ids = ",".join(detection_ids)
             filters = {"state": "active"}
-            ret_val, resp_detections = self._connector.util._get_detections(self._action_result, detection_ids, filters)
+            ret_val, resp_detections = self._connector.util._get_detections(
+                self._action_result, detection_ids, filters
+            )
             if phantom.is_fail(ret_val):
                 return self._action_result.get_status()
 

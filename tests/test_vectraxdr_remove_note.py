@@ -91,7 +91,9 @@ class RemoveNoteAction(unittest.TestCase):
         Patch the delete() to return the valid response.
         """
         vectraxdr_config.set_state_file(Token=True)
-        self.test_json["parameters"] = [{"entity_type": "account_not_present", "entity_id": 1, "note_id": 123}]
+        self.test_json["parameters"] = [
+            {"entity_type": "account_not_present", "entity_id": 1, "note_id": 123}
+        ]
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
