@@ -1,7 +1,7 @@
 # Vectra XDR Splunk SOAR
 
 Publisher: Vectra <br>
-Connector Version: 2.1.0 <br>
+Connector Version: 2.1.1 <br>
 Product Vendor: Vectra <br>
 Product Name: Vectra <br>
 Minimum Product Version: 7.0.0
