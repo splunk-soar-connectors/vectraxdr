@@ -1,5 +1,5 @@
 """Class for on poll action."""
-# File: vectraxdr_on_poll.py
+# This source file is vectraxdr_on_poll.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

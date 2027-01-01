@@ -1,5 +1,5 @@
 """Unit test file for test connectivity."""
-# File: test_vectraxdr_test_connectivity.py
+# This source file is test_vectraxdr_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

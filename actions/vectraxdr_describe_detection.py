@@ -1,5 +1,5 @@
 """Class for describe detection action."""
-# File: vectraxdr_describe_detection.py
+# This source file is vectraxdr_describe_detection.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

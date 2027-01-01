@@ -1,5 +1,5 @@
 """Class for update note action."""
-# File: vectraxdr_update_note.py
+# This source file is vectraxdr_update_note.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

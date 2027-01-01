@@ -1,6 +1,6 @@
 """Class for Test connectivity action."""
 
-# File: vectraxdr_test_connectivity.py
+# This source file is vectraxdr_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

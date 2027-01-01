@@ -1,5 +1,5 @@
 """Unit test file for list entity detections action."""
-# File: test_vectraxdr_list_entity_detections.py
+# This source file is test_vectraxdr_list_entity_detections.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

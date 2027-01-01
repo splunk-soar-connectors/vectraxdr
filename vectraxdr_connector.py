@@ -1,4 +1,4 @@
-# File: vectraxdr_connector.py
+# This source file is vectraxdr_connector.py.
 #
 # Copyright (c) Vectra, 2023-2026
 #

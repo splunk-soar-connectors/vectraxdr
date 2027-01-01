@@ -1,5 +1,5 @@
 """Class for mark detection action."""
-# File: vectraxdr_mark_detection.py
+# This source file is vectraxdr_mark_detection.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

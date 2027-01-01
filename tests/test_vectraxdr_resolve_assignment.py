@@ -1,5 +1,5 @@
 """Unit test file for resolve assignment."""
-# File: test_vectraxdr_resolve_assignment.py
+# This source file is test_vectraxdr_resolve_assignment.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

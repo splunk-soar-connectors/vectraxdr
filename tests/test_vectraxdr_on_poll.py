@@ -1,5 +1,5 @@
 """Unit test file for on poll."""
-# File: test_vectraxdr_on_poll.py
+# This source file is test_vectraxdr_on_poll.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

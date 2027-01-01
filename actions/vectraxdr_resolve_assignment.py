@@ -1,5 +1,5 @@
 """Class for resolve assignment action."""
-# File: vectraxdr_resolve_assignment.py
+# This source file is vectraxdr_resolve_assignment.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

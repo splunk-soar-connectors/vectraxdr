@@ -1,4 +1,4 @@
-# File: vectraxdr_consts.py
+# This source file is vectraxdr_consts.py.
 #
 # Copyright (c) Vectra, 2023-2026
 #

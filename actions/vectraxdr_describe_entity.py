@@ -1,5 +1,5 @@
 """Class for describe entity action."""
-# File: vectraxdr_describe_entity.py
+# This source file is vectraxdr_describe_entity.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

@@ -1,4 +1,4 @@
-# File: vectraxdr_utils.py
+# This source file is vectraxdr_utils.py.
 #
 # Copyright (c) Vectra, 2023-2026
 #

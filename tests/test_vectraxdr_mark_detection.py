@@ -1,5 +1,5 @@
 """Unit test file for mark detection."""
-# File: test_vectraxdr_mark_detection.py
+# This source file is test_vectraxdr_mark_detection.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

@@ -1,5 +1,5 @@
 """Class for remove tags action."""
-# File: vectraxdr_remove_tags.py
+# This source file is vectraxdr_remove_tags.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

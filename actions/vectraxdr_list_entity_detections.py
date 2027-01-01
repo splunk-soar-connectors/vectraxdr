@@ -1,5 +1,5 @@
 """Class for describe detection action."""
-# File: vectraxdr_list_entity_detections.py
+# This source file is vectraxdr_list_entity_detections.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

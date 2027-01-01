@@ -1,5 +1,5 @@
 """Unit test file for remove note."""
-# File: test_vectraxdr_remove_note.py
+# This source file is test_vectraxdr_remove_note.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

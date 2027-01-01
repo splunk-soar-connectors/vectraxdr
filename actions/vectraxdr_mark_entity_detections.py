@@ -1,5 +1,5 @@
 """Class for mark entity detections action."""
-# File: vectraxdr_mark_entity_detections.py
+# This source file is vectraxdr_mark_entity_detections.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

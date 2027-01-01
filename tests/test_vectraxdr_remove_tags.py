@@ -1,5 +1,5 @@
 """Unit test file for remove tags."""
-# File: test_vectraxdr_remove_tags.py
+# This source file is test_vectraxdr_remove_tags.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

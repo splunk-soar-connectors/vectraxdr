@@ -1,5 +1,5 @@
 """Unit test file for describe entity."""
-# File: test_vectraxdr_describe_entity.py
+# This source file is test_vectraxdr_describe_entity.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

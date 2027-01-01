@@ -1,5 +1,5 @@
 """Unit test file for mark entity detections."""
-# File: test_vectraxdr_mark_entity_detections.py
+# This source file is test_vectraxdr_mark_entity_detections.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

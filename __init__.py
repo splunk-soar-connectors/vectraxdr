@@ -1,5 +1,5 @@
 """__init__ file."""
-# File: __init__.py
+# This source file is __init__.py.
 #
 # Copyright (c) Vectra, 2023-2026
 #

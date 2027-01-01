@@ -1,5 +1,5 @@
 """Class for unmark detection action."""
-# File: vectraxdr_unmark_detection.py
+# This source file is vectraxdr_unmark_detection.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

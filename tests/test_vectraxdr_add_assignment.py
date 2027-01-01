@@ -1,5 +1,5 @@
 """Unit test file for add assignment."""
-# File: test_vectraxdr_add_assignment.py
+# This source file is test_vectraxdr_add_assignment.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #

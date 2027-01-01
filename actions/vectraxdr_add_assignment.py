@@ -1,5 +1,5 @@
 """Class for add assignment action."""
-# File: vectraxdr_add_assignment.py
+# This source file is vectraxdr_add_assignment.py.
 #
 # Copyright (c) 2023-2026 Vectra
 #
