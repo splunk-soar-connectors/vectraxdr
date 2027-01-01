@@ -59,7 +59,7 @@ class TestConnectivityAction(unittest.TestCase):
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["status"] == "success"
 
         mock_post.assert_called_with(
             f"{vectraxdr_config.DUMMY_BASE_URL}{consts.VECTRA_ENDPOINT_TOKEN}",
@@ -93,7 +93,7 @@ class TestConnectivityAction(unittest.TestCase):
         }
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"
 
         mock_post.assert_called_with(
             f"{vectraxdr_config.DUMMY_BASE_URL}{consts.VECTRA_ENDPOINT_TOKEN}",

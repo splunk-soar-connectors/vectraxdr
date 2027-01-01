@@ -66,9 +66,9 @@ class AddTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 1)
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 1
+        assert ret_val["status"] == "success"
 
     @patch("vectraxdr_utils.requests.get")
     def test_add_tags_notexist_entity_id(self, mock_get):
@@ -89,9 +89,9 @@ class AddTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
     def test_add_tags_invalid_entity_type(self):
         """Test the invalid case for the add tags action.
@@ -107,9 +107,9 @@ class AddTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"
 
     def test_add_tags_invalid_tags_list(self):
         """Test the invalid case for the add tags action.
@@ -125,6 +125,6 @@ class AddTagsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_summary"]["total_objects"], 1)
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["result_summary"]["total_objects"] == 1
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
+        assert ret_val["status"] == "failed"

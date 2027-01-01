@@ -93,10 +93,10 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "success")
-        self.assertEqual(
-            ret_val["result_summary"]["total_objects_successful"],
-            ret_val["result_summary"]["total_objects"],
+        assert ret_val["result_data"][0]["status"] == "success"
+        assert (
+            ret_val["result_summary"]["total_objects_successful"]
+            == ret_val["result_summary"]["total_objects"]
         )
 
     def test_on_poll_invalid_entity_type(self):
@@ -126,8 +126,8 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "failed")
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
+        assert ret_val["result_data"][0]["status"] == "failed"
+        assert ret_val["result_summary"]["total_objects_successful"] == 0
 
     def test_on_poll_invalid_detection_category(self):
         """Test the valid case for the on poll action.
@@ -152,5 +152,5 @@ class TestOnPollAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["result_data"][0]["status"], "failed")
-        self.assertEqual(ret_val["result_summary"]["total_objects_successful"], 0)
+        assert ret_val["result_data"][0]["status"] == "failed"
+        assert ret_val["result_summary"]["total_objects_successful"] == 0

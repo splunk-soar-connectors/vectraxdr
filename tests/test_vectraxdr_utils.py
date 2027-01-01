@@ -46,7 +46,7 @@ class TestRetValClass(unittest.TestCase):
     def test_ret_val_pass(self, case_name, input_val, expected):
         """Tests the valid cases for the ret_val class."""
         output = RetVal(*input_val)
-        self.assertEqual(output, expected)
+        assert output == expected
 
 
 class TestValidateIntegerMethod(unittest.TestCase):
@@ -68,9 +68,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
         """Test the valid cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "id", True)
 
-        self.assertTrue(ret_val)
-        self.assertEqual(output, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert ret_val
+        assert output == expected_value
+        assert self.action_result.get_message() == expected_message
 
     @parameterized.expand(
         [
@@ -89,9 +89,9 @@ class TestValidateIntegerMethod(unittest.TestCase):
     def test_validate_integer_fail(self, case_name, input_value, expected_message):
         """Test the failed cases for the validate integer method."""
         ret_val, output = self.util._validate_integer(self.action_result, input_value, "id", False)
-        self.assertFalse(ret_val)
-        self.assertIsNone(output)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert not ret_val
+        assert output is None
+        assert self.action_result.get_message() == expected_message
 
 
 class TestEncryptionMethod(unittest.TestCase):
@@ -137,11 +137,11 @@ class TestEncryptionMethod(unittest.TestCase):
         """Test the pass cases for the encrypt state method."""
         output = self.util._encrypt_state(input_value)
         if "token1" in name:
-            self.assertEqual(output.get("token", {}).get("access_token", ""), expected_value)
+            assert output.get("token", {}).get("access_token", "") == expected_value
         elif "token2" in name:
-            self.assertEqual(output.get("token", {}).get("refresh_token", ""), expected_value)
+            assert output.get("token", {}).get("refresh_token", "") == expected_value
         else:
-            self.assertEqual(output.get("token", {}), expected_value)
+            assert output.get("token", {}) == expected_value
 
     @parameterized.expand(
         [
@@ -174,11 +174,11 @@ class TestEncryptionMethod(unittest.TestCase):
         """Test the pass cases for the decrypt state method."""
         output = self.util._decrypt_state(input_value)
         if "token1" in name:
-            self.assertEqual(output.get("token", {}).get("access_token", ""), expected_value)
+            assert output.get("token", {}).get("access_token", "") == expected_value
         elif "token2" in name:
-            self.assertEqual(output.get("token", {}).get("refresh_token", ""), expected_value)
+            assert output.get("token", {}).get("refresh_token", "") == expected_value
         else:
-            self.assertEqual(output.get("token", {}), expected_value)
+            assert output.get("token", {}) == expected_value
 
     @patch("vectraxdr_utils.encryption_helper.encrypt")
     def test_encrypt_state_fail(self, mock_encrypt):
@@ -242,7 +242,7 @@ class TestGetErrorMessageFromException(unittest.TestCase):
     def test_get_error_message_from_exception(self, case_name, input_value, expected_message):
         """Test the pass and fail cases of get error message from exception method."""
         error_text = self.util._get_error_message_from_exception(input_value)
-        self.assertEqual(error_text, expected_message)
+        assert error_text == expected_message
 
 
 class TestProcessEmptyResponse(unittest.TestCase):
@@ -267,8 +267,8 @@ class TestProcessEmptyResponse(unittest.TestCase):
         """Test the pass and fail cases of process empty response method."""
         self.response.status_code = mock_code
         status, value = self.util._process_empty_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestProcessHtmlResponse(unittest.TestCase):
@@ -297,9 +297,9 @@ class TestProcessHtmlResponse(unittest.TestCase):
             self.response.text = response_value
         self.response.status_code = 500
         status, value = self.util._process_html_response(self.response, self.action_result)
-        self.assertEqual(status, expected_value)
-        self.assertEqual(self.action_result.get_message(), expected_message)
-        self.assertIsNone(value)
+        assert status == expected_value
+        assert self.action_result.get_message() == expected_message
+        assert value is None
 
     def test_process_response_html_fail(self):
         """Test the _process_response for html response."""
@@ -311,8 +311,8 @@ class TestProcessHtmlResponse(unittest.TestCase):
         response_obj.headers = {"Content-Type": "text/html; charset=utf-8"}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert not ret_val
+        assert response is None
 
 
 class TestProcessJsonResponse(unittest.TestCase):
@@ -374,8 +374,8 @@ class TestProcessJsonResponse(unittest.TestCase):
             self.util._get_token = False
             self.response.json.return_value = mock_response
         status, value = self.util._process_json_response(self.response, self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(value, expected_value)
+        assert status == expected_status
+        assert value == expected_value
 
 
 class TestGeneralCases(unittest.TestCase):
@@ -394,9 +394,9 @@ class TestGeneralCases(unittest.TestCase):
         ret_val, response = self.util._make_rest_call(
             "/endpoint", self.action_result, method="invalid_method"
         )
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(self.action_result.get_message(), "Invalid method: invalid_method")
+        assert not ret_val
+        assert response is None
+        assert self.action_result.get_message() == "Invalid method: invalid_method"
 
     @patch("vectraxdr_utils.requests.get")
     def test_make_rest_call_throw_exception(self, mock_get):
@@ -404,11 +404,11 @@ class TestGeneralCases(unittest.TestCase):
         mock_get.side_effect = Exception("error code", "error message")
 
         ret_val, response = self.util._make_rest_call("/endpoint", self.action_result, headers={})
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(),
-            "Error connecting to server. Details: Error code: error code. Error message: error message",
+        assert not ret_val
+        assert response is None
+        assert (
+            self.action_result.get_message()
+            == "Error connecting to server. Details: Error code: error code. Error message: error message"
         )
 
     @patch("vectraxdr_utils.requests.get")
@@ -423,11 +423,9 @@ class TestGeneralCases(unittest.TestCase):
             next_page_url="https://attacker.example/page/2",
         )
 
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
-        self.assertEqual(
-            self.action_result.get_message(), "Refusing pagination URL from a different origin"
-        )
+        assert not ret_val
+        assert response is None
+        assert self.action_result.get_message() == "Refusing pagination URL from a different origin"
         mock_get.assert_not_called()
 
     @patch("vectraxdr_utils.requests.get")
@@ -441,8 +439,8 @@ class TestGeneralCases(unittest.TestCase):
                 "/endpoint", self.action_result, headers={}
             )
 
-        self.assertTrue(ret_val)
-        self.assertTrue(mock_get.call_args.kwargs["verify"])
+        assert ret_val
+        assert mock_get.call_args.kwargs["verify"]
 
     @patch("vectraxdr_utils.open", new_callable=mock_open)
     @patch("vectraxdr_utils.os.makedirs")
@@ -458,8 +456,8 @@ class TestGeneralCases(unittest.TestCase):
 
         ret_val, _response = self.util._process_pcap_response(response, self.action_result)
 
-        self.assertTrue(ret_val)
-        self.assertTrue(self.util.file_path.endswith("/payload.pcap"))
+        assert ret_val
+        assert self.util.file_path.endswith("/payload.pcap")
         mocked_open.assert_called_once_with(self.util.file_path, "wb")
 
     def test_process_response_unknown_fail(self):
@@ -470,8 +468,8 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert not ret_val
+        assert response is None
         assert ("Can't process response from server. Status code: 500") in (
             self.action_result.get_message()
         )
@@ -485,8 +483,8 @@ class TestGeneralCases(unittest.TestCase):
         response_obj.headers = {}
 
         ret_val, response = self.util._process_response(response_obj, self.action_result)
-        self.assertFalse(ret_val)
-        self.assertIsNone(response)
+        assert not ret_val
+        assert response is None
         assert ("Error parsing html response") in (self.action_result.get_message())
 
 
@@ -540,8 +538,8 @@ class TestGenerateAccessToken(unittest.TestCase):
         mock_post.return_value.json.return_value = mock_response
         mock_post.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
         status = self.util._generate_access_token(self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert status == expected_status
+        assert self.action_result.get_message() == expected_message
 
 
 class TestGenerateRefreshToken(unittest.TestCase):
@@ -604,5 +602,5 @@ class TestGenerateRefreshToken(unittest.TestCase):
         mock_post.return_value.json.return_value = mock_response
         mock_post.return_value.headers = vectraxdr_config.DEFAULT_HEADERS
         status = self.util._generate_refresh_token(self.action_result)
-        self.assertEqual(status, expected_status)
-        self.assertEqual(self.action_result.get_message(), expected_message)
+        assert status == expected_status
+        assert self.action_result.get_message() == expected_message

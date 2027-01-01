@@ -65,7 +65,7 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "success")
+        assert ret_val["status"] == "success"
 
     @patch("vectraxdr_utils.requests.get")
     def test_mark_entity_detections_invalid_entity_id(self, mock_get):
@@ -84,7 +84,7 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"
 
     @patch("vectraxdr_utils.requests.get")
     def test_mark_entity_detections_invalid_entity_type(self, mock_get):
@@ -99,7 +99,7 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"
 
     @patch("vectraxdr_utils.requests.get")
     @patch("vectraxdr_utils.requests.patch")
@@ -124,4 +124,4 @@ class MarkEntityDetectionsAction(unittest.TestCase):
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)
 
-        self.assertEqual(ret_val["status"], "failed")
+        assert ret_val["status"] == "failed"
